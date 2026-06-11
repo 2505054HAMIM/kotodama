@@ -1,0 +1,497 @@
+:root {
+    --brand-color: #006400;
+    --brand-light: #e8f5e9;
+    --accent-color: #4CAF50;
+    --text-dark: #333;
+    --text-light: #666;
+    --card-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+    --container-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.main-content {
+    background-color: #f4f4f4;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.containers {
+    background-color: #fff;
+    width: 100%;
+    max-width: 1500px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--container-shadow);
+    box-sizing: border-box;
+}
+
+.page-header {
+    background: linear-gradient(135deg, #fff, var(--brand-light));
+    border: 1px solid #c8e6c9;
+    border-radius: 16px;
+    padding: 30px 40px;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    
+    margin-top: 30px;
+    margin-bottom: 40px;
+    box-shadow: var(--card-shadow);
+}
+
+.header-content {
+    flex: 1;
+}
+
+.eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.page-header h1 {
+    font-size: 2.2rem;
+    margin: 0 0 15px 0;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.lede {
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.header-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--brand-color);
+    border: 1px solid #c8e6c9;
+}
+
+.header-card {
+    min-width: 220px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #c8e6c9;
+    box-shadow: 0 4px 15px rgba(0, 100, 0, 0.05);
+    text-align: center;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.points-label {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.points-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--brand-color);
+    line-height: 1;
+    margin-bottom: 12px;
+}
+
+.unit {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--accent-color);
+}
+
+.history-link {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.history-link:hover {
+    color: var(--brand-color);
+    border-bottom-color: var(--brand-color);
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        padding: 25px;
+    }
+    .header-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.campaign-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+    gap: 30px;
+    padding-bottom: 20px;
+}
+
+.campaign-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+    box-shadow: var(--card-shadow);
+    height: 100%;
+}
+
+.campaign-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.campaign-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1; 
+    height: auto; 
+    object-fit: cover; 
+    border-bottom: 3px solid var(--brand-light);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.campaign-card h3 {
+    font-size: 1.2rem;
+    margin: 0 0 10px 0;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.campaign-card p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.points {
+    display: inline-block;
+    background-color: var(--brand-light);
+    color: var(--brand-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+
+.btn {
+    margin-top: auto;
+    background: var(--brand-color);
+    color: white;
+    text-decoration: none;
+    padding: 12px 0;
+    display: block;
+    width: 100%;
+    text-align: center;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background-color: #004d00;
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .containers {
+        width: 95%;
+        padding: 20px;
+    }
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-top: 20px;
+    }
+}
+
+/* Lottery Special Card Styles */
+.campaign-card.lottery-special {
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.campaign-card.lottery-special .card-content {
+    color: white;
+}
+
+.campaign-card.lottery-special h3 {
+    color: white;
+}
+
+.campaign-card.lottery-special .campaign-desc {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.campaign-card.lottery-special .points {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.special-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255, 215, 0, 0.95);
+    color: #333;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-lottery {
+    background: white !important;
+    color: #667eea !important;
+    font-weight: 700;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-lottery:hover {
+    background: #f0f0f0 !important;
+    transform: scale(1.02);
+}
+
+.btn-lottery i {
+    font-size: 14px;
+}
+
+/* Status Badge Styling */
+.status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.5px;
+}
+
+.active-badge {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+}
+
+.ended-badge {
+    background: linear-gradient(135deg, #FF9800 0%, #E68900 100%);
+    color: white;
+}
+
+/* Ended Campaign Card Styling */
+.campaign-card.ended {
+    position: relative;
+    border: 2px solid #FFB74D;
+    background: linear-gradient(135deg, #fff8f0 0%, #fffaf7 100%);
+    box-shadow: 0 8px 20px rgba(255, 152, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.campaign-card.ended::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #FF9800, #FFB74D, #FF9800);
+    z-index: 5;
+}
+
+.campaign-card.ended:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(255, 152, 0, 0.25);
+    border-color: #FF9800;
+}
+
+.campaign-card.ended img {
+    border-bottom: 3px solid #FFE0B2;
+    filter: saturate(1.05) brightness(1.02);
+}
+
+.campaign-card.ended .card-content {
+    background: linear-gradient(135deg, rgba(255, 152, 0, 0.02) 0%, transparent 100%);
+}
+
+.campaign-card.ended h3 {
+    color: #E65100;
+    font-weight: 700;
+}
+
+.campaign-card.ended p {
+    color: #666;
+}
+
+.campaign-card.ended .points {
+    background: #FFE0B2;
+    color: #E65100;
+    font-weight: 700;
+}
+
+.campaign-card.ended .btn-view-winners {
+    background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%) !important;
+    color: white !important;
+    font-weight: 700;
+    position: relative;
+}
+
+.campaign-card.ended .btn-view-winners::before {
+    content: '🏆';
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.campaign-card.ended .btn-view-winners:hover {
+    background: linear-gradient(135deg, #F57C00 0%, #E65100 100%) !important;
+    box-shadow: 0 6px 15px rgba(255, 152, 0, 0.4);
+    transform: scale(1.03);
+}
+
+/* Active Campaign Card Styling */
+.campaign-card.active {
+    border: 1px solid #C8E6C9;
+    background: #fff;
+}
+
+.campaign-card.active:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(76, 175, 80, 0.18);
+}
+
+.campaign-card.active img {
+    border-bottom: 3px solid #E8F5E9;
+}
+
+.campaign-card.active h3 {
+    color: var(--text-dark);
+}
+
+.campaign-card.active .btn-participate {
+    background: var(--brand-color) !important;
+    color: white !important;
+    font-weight: 600;
+}
+
+.campaign-card.active .btn-participate:hover {
+    background: #004d00 !important;
+    box-shadow: 0 5px 12px rgba(0, 100, 0, 0.25);
+}
+
+/* Section Separator for Showcase Window */
+.showcase-section-header {
+    position: relative;
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #FFE0B2 0%, #FFF8F0 100%);
+    border: 2px solid #FFB74D;
+    border-left: 4px solid #FF9800;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin: 30px 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(255, 152, 0, 0.1);
+}
+
+.showcase-section-header i {
+    font-size: 28px;
+    color: #FF9800;
+    flex-shrink: 0;
+}
+
+.showcase-section-header-text h3 {
+    margin: 0 0 5px 0;
+    color: #E65100;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.showcase-section-header-text p {
+    margin: 0;
+    color: #FF9800;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.active-section-header {
+    position: relative;
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+    border: 2px solid #C8E6C9;
+    border-left: 4px solid #4CAF50;
+    border-radius: 12px;
+    padding: 20px 25px;
+    margin: 30px 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(76, 175, 80, 0.1);
+}
+
+.active-section-header i {
+    font-size: 28px;
+    color: #4CAF50;
+    flex-shrink: 0;
+}
+
+.active-section-header-text h3 {
+    margin: 0 0 5px 0;
+    color: #2E7D32;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.active-section-header-text p {
+    margin: 0;
+    color: #558B2F;
+    font-size: 0.9rem;
+    font-weight: 500;
+}

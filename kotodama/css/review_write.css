@@ -1,0 +1,471 @@
+:root {
+            --accent-color: #5B3256;
+            --accent-light: #8B5A8B;
+            --bg-gradient: linear-gradient(135deg, #faf8fb 0%, #f5f0f8 100%);
+            --success-color: #16a34a;
+            --warning-color: #f59e0b;
+        }
+        
+        .review-write-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* Back Link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            transition: opacity 0.2s;
+        }
+        
+        .back-link:hover {
+            opacity: 0.7;
+        }
+        
+        /* Hero Section */
+        .review-hero {
+            background: var(--bg-gradient);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid #e8e0ed;
+        }
+        
+        .hero-eyebrow {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .review-hero h1 {
+            font-size: 1.8rem;
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+        
+        .review-hero p {
+            color: #666;
+            margin: 0;
+        }
+        
+        /* Points Banner */
+        .points-banner {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 1px solid #fcd34d;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .points-banner i {
+            font-size: 1.8rem;
+            color: #f59e0b;
+        }
+        
+        .points-banner .points-info {
+            flex: 1;
+        }
+        
+        .points-banner h3 {
+            margin: 0 0 5px 0;
+            color: #92400e;
+            font-size: 1rem;
+        }
+        
+        .points-banner p {
+            margin: 0;
+            color: #a16207;
+            font-size: 0.9rem;
+        }
+        
+        .points-banner .current-points {
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .points-banner .current-points span {
+            display: block;
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .points-banner .current-points strong {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+        }
+        
+        /* Main Layout */
+        .review-layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+        
+        /* Book Card */
+        .book-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(91, 50, 86, 0.08);
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .book-card .cover {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .book-card .category-badge {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .book-card h2 {
+            font-size: 1.1rem;
+            color: #333;
+            margin: 0 0 8px 0;
+            line-height: 1.4;
+        }
+        
+        .book-card .author {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-stats {
+            background: #f8f6fa;
+            border-radius: 10px;
+            padding: 15px;
+        }
+        
+        .book-stats .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e8e0ed;
+        }
+        
+        .book-stats .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .book-stats .label {
+            color: #888;
+            font-size: 0.85rem;
+        }
+        
+        .book-stats .value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .book-stats .stars {
+            color: #f59e0b;
+        }
+        
+        .book-stats .stars .muted {
+            color: #ddd;
+        }
+        
+        /* Form Card */
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(91, 50, 86, 0.08);
+            overflow: hidden;
+        }
+        
+        .form-section {
+            padding: 25px 30px;
+            border-bottom: 1px solid #f0ebf3;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .form-section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0 0 20px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-section-title i {
+            color: var(--accent-color);
+        }
+        
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+        
+        .star-rating input {
+            display: none;
+        }
+        
+        .star-rating label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .star-rating label:hover,
+        .star-rating label:hover ~ label,
+        .star-rating input:checked ~ label {
+            color: #f59e0b;
+            transform: scale(1.1);
+        }
+        
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #444;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-label .required {
+            color: #dc3545;
+            margin-left: 4px;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e0d8e5;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            box-sizing: border-box;
+        }
+        
+        .form-textarea {
+            min-height: 200px;
+            resize: vertical;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(91, 50, 86, 0.1);
+        }
+        
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+        
+        .char-counter.warning {
+            color: #dc3545;
+        }
+        
+        .char-counter.success {
+            color: var(--success-color);
+        }
+        
+        /* Public Toggle */
+        .public-toggle {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1px solid #86efac;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 32px;
+            flex-shrink: 0;
+        }
+        
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.3s;
+            border-radius: 32px;
+        }
+        
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+        
+        .toggle-switch input:checked + .toggle-slider {
+            background-color: var(--success-color);
+        }
+        
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(28px);
+        }
+        
+        .toggle-info h4 {
+            margin: 0 0 5px 0;
+            color: #166534;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .toggle-info p {
+            margin: 0;
+            color: #15803d;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-info .points-badge {
+            background: var(--success-color);
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+        
+        /* Submit Section */
+        .submit-section {
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #faf8fb, #f5f0f8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .submit-info {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+            color: #fff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(91, 50, 86, 0.3);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Message */
+        .message {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .message-success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .message-error {
+            background: #fef2f2;
+            color: #dc3545;
+            border: 1px solid #fecaca;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .review-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .book-card {
+                position: static;
+                display: flex;
+                gap: 20px;
+            }
+            
+            .book-card .cover {
+                width: 100px;
+                margin-bottom: 0;
+            }
+            
+            .submit-section {
+                flex-direction: column;
+                text-align: center;
+            }
+        }

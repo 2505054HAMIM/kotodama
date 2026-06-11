@@ -1,0 +1,1939 @@
+.book-rating {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.book-rating .star svg {
+    width: 24px;
+    height: 24px;
+    transition: fill 0.18s, stroke 0.18s, transform 0.18s;
+}
+.book-rating .star:hover svg {
+    transform: scale(1.18);
+    filter: drop-shadow(0 2px 6px rgba(255,215,0,0.18));
+}
+/* Administrator Page Styles */
+:root {
+    --accent-color: #5B3256;
+    --accent-light: #8B5A8B;
+    --bg-gradient: linear-gradient(135deg, #faf8fb 0%, #f5f0f8 100%);
+}
+
+/* Remove bullet points globally in admin panel */
+.admin-container ul,
+.admin-container li,
+.admin-container label {
+    list-style: none;
+}
+
+/* Layout */
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Hide global search bar on admin pages: administrator.php loads this CSS, so remove search UI only on admin */
+header .search-bar { display: none !important; }
+header .search-group { display: none !important; }
+
+/* Header override for admin */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--header-vertical, 0.7rem) 20px;
+    box-sizing: border-box;
+}
+
+
+
+/* logo and nav layout: logo at left, icons at right, center left empty */
+header .logo { display:flex; align-items:center; gap:8px; }
+header .main-nav { display:flex; align-items:center; gap:12px; }
+
+
+/* Also prevent any body-level horizontal scroll (safeguard) */
+body { overflow-x: hidden; }
+
+/* Hero Section */
+.admin-hero {
+    background: var(--bg-gradient);
+    border-radius: 16px;
+    padding: 40px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+    border: 1px solid #e8e0ed;
+}
+
+.admin-hero .hero-eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.admin-hero h1 {
+    font-size: 2rem;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+
+.admin-hero p {
+    color: #666;
+    margin: 0;
+}
+
+/* Tab Navigation */
+.admin-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid #e8e0ed;
+    padding-bottom: 0;
+    margin: 0 auto 18px auto;
+    width: 100%;
+    max-width: 1200px;
+    box-sizing: border-box;
+    list-style: none;
+    background-color: #ffffff;
+    flex-wrap: wrap;
+    overflow-x: auto;
+}
+.admin-tabs li {
+    list-style: none;
+}
+.admin-tabs .tab-btn {
+    pointer-events: auto;
+}
+
+.admin-tabs * {
+    writing-mode: horizontal-tb !important;
+    text-orientation: mixed !important;
+}
+
+.admin-tabs::-webkit-scrollbar {
+    height: 4px;
+}
+
+.admin-tabs::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+.admin-tabs::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    border: none;
+    background: transparent;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: 0;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+}
+
+.tab-btn:hover {
+    color: var(--accent-color);
+    background: rgba(91, 50, 86, 0.03);
+}
+
+.tab-btn.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+    background: linear-gradient(180deg, transparent 0%, rgba(91, 50, 86, 0.05) 100%);
+}
+
+.tab-btn i {
+    font-size: 1rem;
+}
+
+.tab-btn span:not(.badge) {
+    display: inline;
+}
+
+.tab-btn .badge {
+    background: var(--accent-color);
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Responsive adjustments for tabs */
+@media (max-width: 1024px) {
+    .tab-btn {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        gap: 6px;
+    }
+    
+    .tab-btn i {
+        font-size: 1.1rem;
+    }
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Card */
+.admin-section {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(91, 50, 86, 0.08);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.section-header {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    color: #fff;
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-header h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-header .count {
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+/* Table Styles */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.admin-table thead {
+    background: #faf8fb;
+}
+
+.admin-table th {
+    text-align: left;
+    padding: 15px 12px;
+    font-weight: 600;
+    color: #5a4b62;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e8e0ed;
+    white-space: normal;
+}
+
+/* Ensure tables adjust to viewport and wrap long text to avoid horizontal scroll */
+.admin-table { table-layout: fixed !important; max-width: 100% !important; overflow-x: visible; }
+.admin-table th, .admin-table td { white-space: normal; word-break: break-all; }
+
+/* Additional safeguard: ensure admin tables cannot expand beyond container when window is maximized */
+.admin-container .admin-table { table-layout: fixed !important; max-width: 100% !important; box-sizing: border-box !important; }
+
+/* Reserve reasonable width for action column; allow buttons to wrap */
+.table-actions-col { min-width: 64px; max-width: 160px; }
+.action-buttons { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+.action-buttons .btn { min-width: 32px; flex: 0 0 auto; }
+
+/* Allow cells and form controls to shrink to fit the layout and avoid overflow */
+.admin-table th, .admin-table td, .admin-table input, .admin-table select, .admin-table textarea { min-width: 0; }
+
+/* On desktop ensure section container does not produce a horizontal scrollbar (content is responsive) */
+@media (min-width: 1025px) {
+    .admin-section { overflow-x: visible; }
+}
+
+
+.admin-table td {
+    padding: 10px;
+    vertical-align: middle;
+    border-bottom: none; /* use hover/background for separation */
+}
+
+.admin-table tbody tr:hover {
+    background: #fdfbfe;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Form Inputs in Table */
+.admin-table input[type="text"],
+.admin-table input[type="email"],
+.admin-table input[type="password"],
+.admin-table input[type="number"],
+.admin-table select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #e0d8e5;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.admin-table input:focus,
+.admin-table select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(91, 50, 86, 0.1);
+}
+
+.admin-table input[readonly] {
+    background: #f5f5f5;
+    color: #888;
+}
+
+/* ID Column */
+.id-cell {
+    font-weight: 600;
+    color: var(--accent-color);
+    background: #faf8fb;
+    text-align: center;
+    width: 50px;
+    min-width: 50px;
+}
+
+/* Read-only cells (non-editable) */
+.readonly-cell {
+    color: #333;
+    font-size: 0.9rem;
+    padding: 12px;
+    background: transparent;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.btn {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    transition: all 0.2s;
+    min-width: 36px;
+}
+
+.btn-update {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    color: #fff;
+}
+
+.btn-update:hover {
+    background: linear-gradient(135deg, #45a049, #3d8b40);
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: #fff;
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-delete:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+.btn-add {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    color: #fff;
+    padding: 6px 10px;
+}
+
+.btn-add:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 50, 86, 0.3);
+}
+
+/* Genre list visual tweaks to align with Inquiry card design */
+.genres-badge-list {
+    display: flex; /* ensure flex context */
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 0 auto 30px; /* center whole block */
+    justify-content: center; /* center items horizontally */
+    max-width: 1100px; /* avoid large right-side whitespace on wide screens */
+    padding: 0 16px; /* small horizontal gutter */
+    box-sizing: border-box;
+}
+
+.genres-badge-list .genre-badge-card {
+    background: #fff;
+    border: 1px solid #f0f0f0; /* subtle boundary like inquiries */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    flex: 0 1 calc(50% - 15px); /* two-column layout while remaining responsive */
+    max-width: calc(50% - 15px);
+}
+
+.genres-badge-list .genre-badge-card .genre-id-badge {
+    /* ensure circular number badge */
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.genres-badge-list .genre-badge-card input[type="text"],
+.genres-badge-list .genre-badge-card .template-select {
+    padding: 8px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.genres-badge-list .genre-badge-card .btn-icon {
+    box-shadow: 0 2px 6px rgba(25,118,210,0.18);
+}
+
+/* make delete action use a softer/orange tone (like inquiry status badges) */
+.genres-badge-list .genre-badge-card .btn-delete:hover {
+    background: #ef6c00;
+    color: #fff;
+    border-color: #ef6c00;
+}
+
+/* Responsive adjustments: single column on small screens */
+@media (max-width: 720px) {
+    .genres-badge-list .genre-badge-card {
+        flex: 0 1 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* ========================================
+   書籍テーブル - 堅牢なレイアウト
+   ======================================== */
+
+/* 書籍テーブル固定レイアウト */
+.books-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* colgroup で定義されたカラム幅を厳守 */
+.books-table th,
+.books-table td {
+    padding: 10px;
+    border-bottom: 1px solid #f0ebf3;
+    vertical-align: middle;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Column widths are handled by flexible percentage rules below to avoid horizontal scroll */
+
+.books-table input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+/* 全入力要素の共通スタイル - 親セル幅に収める */
+.books-table input[type="text"],
+.books-table input[type="number"],
+.books-table select {
+    width: 100%;
+    max-width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #e0d8e5;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.books-table input:focus,
+.books-table select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(91, 50, 86, 0.1);
+}
+
+/* 数値入力 - 中央揃え */
+.books-table input[type="number"] {
+    text-align: center;
+    padding: 8px 4px;
+}
+
+/* 表紙画像 - 統一サイズ */
+
+/* Books table responsive adjustments: prevent horizontal scrolling by fixing layout and allowing wrapping */
+.books-table { width: 100%; table-layout: fixed; border-collapse: collapse; overflow-wrap: anywhere; }
+.books-table th, .books-table td { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+.books-table .cover-preview { width:48px; height:auto; display:block; }
+.books-table .title-cell, .books-table .synopsis-cell { word-break: break-word; max-width: none; }
+.books-table .author-cell { max-width: 160px; }
+.books-table .price-cell, .books-table .stock-cell { white-space: normal; text-align: center; }
+.books-table input[type="text"], .books-table input[type="number"], .books-table select { width: 100%; min-width: 0; box-sizing: border-box; }
+
+.books-table {
+    width: 100%;
+    table-layout: fixed; /* prevent intrinsic table widths from forcing horizontal scroll */
+    border-collapse: collapse;
+}
+
+.books-table .cover-preview {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e0d8e5;
+    display: block;
+    margin: 0 auto;
+}
+
+/* STRICT COLUMN WIDTHS: exact percentages per user spec (sum = 100%) */
+.books-table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; overflow-wrap: anywhere; }
+.books-table td, .books-table th {
+    white-space: normal !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    box-sizing: border-box;
+    font-size: 0.9rem; /* slightly smaller for readability */
+    padding: 12px;
+}
+/* Exact column allocation (must sum to 100%) - Optimized for usability */
+.books-table td:nth-child(1)  { width:  3%; }  /* ID */
+.books-table td:nth-child(2)  { width:  7%; }  /* Cover */
+.books-table td:nth-child(3)  { width: 16%; }  /* Title - wider for readability */
+.books-table td:nth-child(4)  { width: 12%; }  /* Author */
+.books-table td:nth-child(5)  { width:  7%; }  /* Category */
+.books-table td:nth-child(6)  { width: 22%; }  /* Synopsis - much wider */
+.books-table td:nth-child(7)  { width:  6%; }  /* Price */
+.books-table td:nth-child(8)  { width:  5%; }  /* Stock */
+.books-table td:nth-child(9)  { width:  8%; }  /* Title kana - narrower */
+.books-table td:nth-child(10) { width:  8%; }  /* Author kana - narrower */
+.books-table td:nth-child(11) { width:  6%; }  /* Actions */
+
+/* Header columns should match body columns */
+.books-table th:nth-child(1)  { width:  3%; }
+.books-table th:nth-child(2)  { width:  7%; }
+.books-table th:nth-child(3)  { width: 16%; }
+.books-table th:nth-child(4)  { width: 12%; }
+.books-table th:nth-child(5)  { width:  7%; }
+.books-table th:nth-child(6)  { width: 22%; }
+.books-table th:nth-child(7)  { width:  6%; }
+.books-table th:nth-child(8)  { width:  5%; }
+.books-table th:nth-child(9)  { width:  8%; }
+.books-table th:nth-child(10) { width:  8%; }
+.books-table th:nth-child(11) { width:  6%; }
+
+/* Ensure inputs/selects/textareas never force horizontal expansion */
+.books-table input[type="text"],
+.books-table input[type="number"],
+.books-table select,
+.books-table textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important; /* remove any px min-widths */
+    box-sizing: border-box !important;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+/* Synopsis textarea: ensure adequate height to prevent vertical squashing */
+.books-table textarea[name="synopsis"],
+.books-table textarea[name="summary"] {
+    width: 100% !important;
+    min-height: 80px !important;
+    height: 80px !important;
+    box-sizing: border-box !important;
+    padding: 10px 12px !important;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    overflow-y: auto;
+    resize: vertical;
+    white-space: normal !important;
+    word-break: normal !important;
+}
+/* Force last-child and action cells to not impose min-width */
+.books-table th:last-child, .books-table td:last-child { min-width: 0 !important; }
+/* Add responsive fallback: allow parent to scroll only on narrow screens */
+@media (max-width: 1200px) {
+    .books-table { display: block; overflow-x: auto; }
+    .admin-section { overflow-x: auto; }
+}
+
+/* Remove sticky positioning on action column to avoid layout conflicts and horizontal overflow */
+.books-table th:last-child, .books-table td:last-child { position: static; right: auto; background: transparent; z-index: auto; border-left: none; box-shadow: none; min-width: 0; }
+
+/* Ensure inputs and long text wrap instead of expanding the table */
+.books-table input, .books-table textarea, .books-table select { max-width: 100%; box-sizing: border-box; width:100%; }
+
+/* Make title/author/synopsis inputs flexible: allow shrinking on narrow screens */
+.books-table td:nth-child(3) input[type="text"],
+.books-table td:nth-child(5) input[type="text"],
+.books-table td:nth-child(5) textarea {
+    min-width: 0; /* allow input to shrink to fit container */
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Specific field enhancements per design request */
+.books-table input[name="title"],
+.books-table input[name="title_kana"] {
+    width: 100%;
+    min-width: 0;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+}
+
+.books-table textarea[name="synopsis"] {
+    width: 100%;
+    min-height: 80px;
+    height: 80px;
+    font-size: 0.88rem;
+    padding: 10px 12px;
+    line-height: 1.5;
+    resize: vertical;
+    overflow-y: auto;
+}
+
+.books-table input[name="author_kana"] {
+    height: 38px; /* match ID30 standard */
+    padding: 8px 10px;
+    font-size: 0.9rem;
+}
+
+.books-table td:nth-child(4) input[type="text"] {
+    min-width: 0; /* allow author input to shrink; prevent table overflow */
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    /* Slightly adjust proportions for narrow screens; allow parent scroll if needed */
+    .books-table td:nth-child(1) { width: 8%; }
+    .books-table td:nth-child(2) { width: 10%; }
+    .books-table td:nth-child(3) { width: 40%; }
+    .books-table td:nth-child(5) { width: 25%; }
+    .books-table td:nth-child(9), .books-table th:nth-child(9) { min-width: 0; }
+    .admin-section { overflow-x: auto; }
+} 
+
+@media (max-width: 720px) {
+    .books-table th:last-child, .books-table td:last-child { min-width: 0; padding: 6px; }
+}
+
+/* 表紙画像アップロードエリア */
+.books-table .cover-wrapper {
+    width: 50px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin: 0 auto;
+    transition: border-color 0.2s, background 0.2s;
+    overflow: hidden;
+}
+.books-table .cover-wrapper.no-cover {
+    border: 2px dashed #ccc;
+    background: #faf8fb;
+}
+
+.books-table .cover-wrapper:hover {
+    border-color: var(--accent-color);
+    background: #f5f0f8;
+}
+
+.books-table .cover-wrapper .cover-plus-icon {
+    flex-shrink: 0;
+}
+
+.books-table .cover-wrapper .cover-placeholder-label {
+    font-size: 8px;
+    color: #888;
+    text-align: center;
+    line-height: 1.2;
+    margin-top: 2px;
+}
+
+/* readonly セル（テキスト表示） - allow wrapping for long addresses/summaries */
+.books-table .readonly-cell {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: normal;
+    max-width: 100%;
+}
+
+/* ========================================
+   新規追加行（add-row）- 既存行と完全統一
+   ======================================== */
+.add-row {
+    display: table-row;
+    background: #fff;
+}
+
+.add-row td {
+    padding: 10px;
+    border-bottom: 1px solid #f0ebf3;
+    vertical-align: middle;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* 新規行の入力要素 - 親セルに収める */
+.add-row input[type="text"],
+.add-row input[type="number"],
+.add-row select {
+    width: 100%;
+    max-width: 100%;
+    height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #e0d8e5;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.add-row input:focus,
+.add-row select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(91, 50, 86, 0.1);
+}
+
+/* 数値入力 - 中央揃え */
+.add-row input[type="number"] {
+    text-align: center;
+    padding: 8px 4px;
+}
+
+/* アクションボタン */
+.add-row .action-buttons {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.add-row .btn-add {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    color: #fff;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 36px;
+    height: 38px;
+    margin: 0;
+    box-shadow: none;
+    transition: all 0.2s;
+}
+
+.add-row .btn-add:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(91, 50, 86, 0.3);
+}
+
+@media (max-width: 1200px) {
+    .books-table {
+        display: block;
+        overflow-x: auto;
+    }
+    .admin-section { overflow-x: auto; }
+}
+
+/* ========================================
+   Orders / Purchases table (購入履歴) — force wrapping and prevent horizontal scroll
+   - table-layout: fixed and width:100% to avoid intrinsic expansion
+   - word-break: break-all and overflow-wrap to wrap long content inside cells
+   - strict percentage widths per column that sum to 100%
+   ======================================== */
+.admin-section .orders-table,
+.admin-section .purchases-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    max-width: 100% !important;
+    padding-right: 0 !important; /* counter inline padding added by JS */
+    overflow: visible !important; /* ensure content wraps instead of causing scroll */
+    box-sizing: border-box !important;
+}
+
+/* Reviews table: prevent overflow, enforce fixed layout and wrapping */
+.admin-section .reviews-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    max-width: 100% !important;
+    border-collapse: collapse !important;
+    box-sizing: border-box !important;
+}
+.admin-section .reviews-table th,
+.admin-section .reviews-table td {
+    white-space: normal !important;
+    word-break: break-all !important;
+    overflow-wrap: break-word !important;
+    min-width: 0 !important;
+}
+/* Column widths for reviews table */
+.admin-section .reviews-table td:nth-child(1), .admin-section .reviews-table th:nth-child(1) { width: 50px !important; }
+.admin-section .reviews-table td:nth-child(2), .admin-section .reviews-table th:nth-child(2) { width: 15% !important; }
+.admin-section .reviews-table td:nth-child(3), .admin-section .reviews-table th:nth-child(3) { width: 20% !important; }
+.admin-section .reviews-table td:nth-child(4), .admin-section .reviews-table th:nth-child(4) { width: 150px !important; }
+.admin-section .reviews-table td:nth-child(5), .admin-section .reviews-table th:nth-child(5) { width: auto !important; }
+.admin-section .reviews-table td:nth-child(6), .admin-section .reviews-table th:nth-child(6) { width: 80px !important; }
+.admin-section .reviews-table td:nth-child(7), .admin-section .reviews-table th:nth-child(7) { width: 100px !important; }
+
+/* Interactive stars in Reviews tab override (allow pointer events) — tuned per request */
+#tab-reviews .rating-stars { gap: 8px !important; display: flex !important; justify-content: center !important; align-items: center !important; }
+#tab-reviews .rating-stars .star {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px !important;
+    height: 24px !important;
+    padding: 2px !important;
+    border-radius: 4px !important;
+    transition: transform 0.08s ease, color 0.08s ease, box-shadow 0.12s ease;
+    color: #9E9E9E !important;
+    font-size: 0; /* svg controls size */
+}
+#tab-reviews .rating-stars .star:hover, #tab-reviews .rating-stars .star.hover {
+    color: #FFD700 !important;
+    transform: scale(1.06) !important;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06) !important;
+}
+#tab-reviews .rating-stars .star.selected {
+    color: #D4AF37 !important;
+    transform: scale(1.02) !important;
+}
+#tab-reviews .rating-stars .star svg {
+    pointer-events: none;
+    width: 24px !important;
+    height: 24px !important;
+    display: block;
+}
+#tab-reviews .rating-stars .star:focus { outline: none; box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
+
+.reviews-table th:nth-child(4),
+.reviews-table td:nth-child(4) {
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+/* Inline notice for rating updates */
+.inline-notice { font-size: 12px; color: #2d9cdb; margin-left: 8px; opacity: 1; transition: opacity 0.4s ease; }
+.inline-notice.error { color: #e74c3c; }
+
+
+.admin-section .orders-table thead th,
+.admin-section .purchases-table thead th,
+.admin-section .orders-table tbody td,
+.admin-section .purchases-table tbody td {
+    white-space: normal !important;
+    word-break: break-all !important;
+    overflow-wrap: anywhere !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* Column allocation (sums to 100%): 6 + 12 + 14 + 28 + 8 + 10 + 18 + 4 = 100 */
+/* Keep these as table cells and force wrapping for long content */
+.admin-section .orders-table, .admin-section .purchases-table { display: table !important; }
+
+.admin-section .orders-table td:nth-child(1), .admin-section .orders-table th:nth-child(1),
+.admin-section .purchases-table td:nth-child(1), .admin-section .purchases-table th:nth-child(1)  { width:  6%  !important; /* 注文ID */
+    word-break: break-all !important; overflow-wrap: break-word !important; white-space: normal !important; }
+
+.admin-section .orders-table td:nth-child(2), .admin-section .orders-table th:nth-child(2),
+.admin-section .purchases-table td:nth-child(2), .admin-section .purchases-table th:nth-child(2)  { width: 12%  !important; } /* 購入者 */
+
+.admin-section .orders-table td:nth-child(3), .admin-section .orders-table th:nth-child(3),
+.admin-section .purchases-table td:nth-child(3), .admin-section .purchases-table th:nth-child(3)  { width: 14%  !important; } /* 注文日時 */
+
+.admin-section .orders-table td:nth-child(4), .admin-section .orders-table th:nth-child(4),
+.admin-section .purchases-table td:nth-child(4), .admin-section .purchases-table th:nth-child(4)  { width: 28%  !important; /* 購入書籍 */
+    word-break: break-all !important; overflow-wrap: break-word !important; white-space: normal !important; }
+
+.admin-section .orders-table td:nth-child(5), .admin-section .orders-table th:nth-child(5),
+.admin-section .purchases-table td:nth-child(5), .admin-section .purchases-table th:nth-child(5)  { width:  8%  !important; } /* 合計金額 */
+
+.admin-section .orders-table td:nth-child(6), .admin-section .orders-table th:nth-child(6),
+.admin-section .purchases-table td:nth-child(6), .admin-section .purchases-table th:nth-child(6)  { width: 10%  !important; } /* 支払状態 */
+
+.admin-section .orders-table td:nth-child(7), .admin-section .orders-table th:nth-child(7),
+.admin-section .purchases-table td:nth-child(7), .admin-section .purchases-table th:nth-child(7)  { width: 18%  !important; /* 配送先 */
+    word-break: break-all !important; overflow-wrap: break-word !important; white-space: normal !important; }
+
+.admin-section .orders-table td:nth-child(8), .admin-section .orders-table th:nth-child(8),
+.admin-section .purchases-table td:nth-child(8), .admin-section .purchases-table th:nth-child(8)  { width:  4%  !important; } /* 操作 */
+
+/* Images and icons must not expand cells */
+.admin-section .orders-table img, .admin-section .purchases-table img { max-width: 100% !important; height: auto !important; display: block; }
+
+/* Action buttons should wrap instead of expanding their cell */
+.admin-section .orders-table .action-buttons, .admin-section .purchases-table .action-buttons { gap: 6px !important; flex-wrap: wrap !important; justify-content: flex-end !important; }
+.admin-section .orders-table .action-buttons .btn, .admin-section .purchases-table .action-buttons .btn { min-width: 32px !important; box-sizing: border-box !important; }
+
+/* Ensure form controls don't force expansion */
+.admin-section .orders-table input,
+.admin-section .orders-table select,
+.admin-section .orders-table textarea,
+.admin-section .purchases-table input,
+.admin-section .purchases-table select,
+.admin-section .purchases-table textarea {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Small adjustments for very narrow screens: keep wrapping but increase vertical space */
+@media (max-width: 720px) {
+    .admin-section .orders-table td, .admin-section .orders-table th,
+    .admin-section .purchases-table td, .admin-section .purchases-table th { padding: 8px !important; font-size: 0.92rem !important; }
+}
+
+
+/* Messages */
+.message {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.message-error {
+    background: #fef2f2;
+    color: #dc3545;
+    border: 1px solid #fecaca;
+}
+
+.message-success {
+    background: #f0fdf4;
+    color: #16a34a;
+    border: 1px solid #bbf7d0;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 40px;
+    color: #888;
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: #ddd;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    color: #666;
+    margin: 0 0 10px 0;
+}
+
+/* Category Select */
+.category-select {
+    min-width: 73px;
+    padding: 8px 6px !important;
+    font-size: 0.85rem !important;
+}
+
+/* Point column */
+.point-cell {
+    text-align: center;
+    font-weight: 600;
+    color: #5B3256;
+}
+
+/* Number inputs - smaller */
+.admin-table input[type="number"] {
+    width: 100%;
+    text-align: center;
+    padding: 8px 4px;
+}
+
+/* Cover Preview */
+.cover-preview {
+    width: 50px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .admin-table {
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .tab-btn {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .tab-btn span {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-hero {
+        padding: 30px 20px;
+    }
+    
+    .admin-hero h1 {
+        font-size: 1.5rem;
+    }
+    
+    .admin-tabs {
+        gap: 5px;
+    }
+    
+    .tab-btn {
+        padding: 10px 15px;
+        flex: 1;
+        justify-content: center;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Loading State */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* Confirmation Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-box h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+}
+
+.modal-box p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 20px 0;
+    min-height: 76px;
+}
+
+.pagination a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    flex-shrink: 0;
+}
+
+.pagination a:hover {
+    background: var(--accent-light);
+    color: #fff;
+    border-color: var(--accent-light);
+}
+
+.pagination a.active {
+    background: var(--accent-color);
+    color: #fff;
+    border-color: var(--accent-color);
+    font-weight: 600;
+}
+
+.pagination a.prev,
+.pagination a.next {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+.pagination a.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+    cursor: default;
+}
+
+.pagination .dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: #999;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+/* レビュー星評価 - 管理画面用 */
+
+.rating-stars {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+}
+
+.rating-stars .fa-star {
+    color: #FFD700; /* ゴールド */
+    transition: color 0.18s, transform 0.18s;
+    filter: drop-shadow(0 1px 2px rgba(91,50,86,0.08));
+}
+
+.rating-stars .fa-star.empty {
+    color: #e0e0e0; /* 空の星はグレー */
+    filter: none;
+}
+
+.rating-stars .fa-star:hover,
+.rating-stars .fa-star:focus {
+    color: #FFB300;
+    transform: scale(1.22) rotate(-6deg);
+    z-index: 2;
+}
+
+.rating-stars .fa-star.active {
+    color: #FFD700;
+    transform: scale(1.15);
+    filter: drop-shadow(0 2px 6px rgba(255,215,0,0.18));
+}
+
+        /* Cover thumbnail styling */
+        .cover-preview {
+            width: 56px;
+            height: 70px;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto;
+            border-radius: 6px;
+            border: 1px solid #eaeaea;
+            background: #fafafa;
+        }
+        /* New-row visual hint */
+/* ここを ID30 と同じ見た目に書き換える */
+.add-row .cover-wrapper.no-cover {
+    width: 56px;      /* ID30と同じ幅 */
+    height: 70px;     /* ID30と同じ高さ */
+    border: 1px solid #eaeaea; /* 点線から実線へ */
+    background: #fafafa;      /* ID30と同じ背景 */
+    border-radius: 6px;       /* 角丸も統一 */
+}        /* Clickable wrapper for add-row only */
+        .cover-wrapper { display:block; }
+        .add-row .cover-wrapper { cursor: pointer; display:inline-block; width:56px; height:70px; border-radius:6px; box-sizing:border-box; position:relative; vertical-align:middle; }
+        .add-row .cover-wrapper.no-cover { border: 2px dashed #d6a7d6; background: transparent; display:flex; align-items:center; justify-content:center; }
+        .add-row .cover-plus-icon { display:block; color:#8B5A8B; }
+        .add-row .cover-placeholder-label { position:absolute; left:50%; transform:translateX(-50%); bottom:-18px; font-size:11px; color:#8B5A8B; white-space:nowrap; pointer-events:none; }
+
+        /* Ensure the first cell keeps a fixed width and centers the cover area */
+        #books-add-row td:first-child { width: 64px; padding: 8px 6px; }
+
+        /* Keep add-row inputs compact and aligned even in wide screens */
+        tr.add-row td { vertical-align: middle; padding: 8px 10px; white-space: normal; }
+        /* Make add-row inputs responsive: fill available cell space without fixed pixel widths */
+        tr.add-row td:nth-child(3) input[type="text"] { width: 100%; max-width: none; min-width: 0; }
+        tr.add-row td:nth-child(4) input[type="text"] { width: 100%; max-width: none; min-width: 0; box-sizing: border-box; }
+        tr.add-row td:nth-child(5) select { width: 100%; max-width: 220px; min-width: 0; box-sizing: border-box; }
+        tr.add-row td:nth-child(6) textarea { min-height: 48px; width: 100%; max-width: none; box-sizing: border-box; }
+        tr.add-row td:nth-child(7) input[type="number"] { width: 80px; }
+        /* Cover placeholder sizing */
+        .add-row .cover-wrapper { display:inline-block; width:64px; height:64px; }
+        .add-row .cover-wrapper.no-cover { border: 2px dashed #d6a7d6; border-radius:8px; padding:6px; }
+        .add-row .cover-placeholder-label { margin-top:6px; display:block; font-size:11px; color:#8B5A8B; text-align:center; }
+        tr.add-row td:nth-child(8) input[type="number"] { width: 60px; }
+        tr.add-row td:nth-child(9) { text-align: center; }
+        tr.add-row .btn-add { border-radius: 12px; padding: 8px 12px; background:#7e3b6b; color:#fff; border:none; display:inline-flex; align-items:center; gap:6px; }
+
+        /* Small screens: allow inputs to wrap and use full width */
+        @media (max-width: 800px) {
+            tr.add-row td { white-space: normal; }
+            tr.add-row td:nth-child(3) input[type="text"],
+            tr.add-row td:nth-child(4) input[type="text"],
+            tr.add-row td:nth-child(5) select,
+            tr.add-row td:nth-child(6) textarea { width: 100%; }
+        }
+
+        /* Ensure existing rows are visually static and not clickable */
+        .cover-preview[aria-disabled="true"] {
+            cursor: default;
+            opacity: 0.95;
+            filter: none;
+            pointer-events: none;
+        }
+        /* Small variant if needed */
+        .cover-preview.small { width:50px; height:70px; }
+
+/* Ensure review stars in admin are interactive and 24px to avoid layout conflicts */
+.admin-section .reviews-table .rating-stars { user-select: none; display: inline-flex; flex-direction: row; gap: 8px !important; align-items: center; }
+.admin-section .reviews-table .rating-stars .star { cursor: pointer !important; pointer-events: auto !important; display: inline-flex; width: 24px !important; height: 24px !important; }
+.admin-section .reviews-table .rating-stars .star svg { pointer-events: none; width: 24px !important; height: 24px !important; vertical-align: middle; stroke: #9E9E9E; stroke-width: 1.2px; }
+/* darker, higher-contrast selected state */
+.admin-section .reviews-table .rating-stars .star.selected svg { fill: #D4AF37 !important; stroke: #D4AF37 !important; }
+
+        /* Ensure review public checkbox is usable */
+        .review-public-checkbox { pointer-events: auto; cursor: pointer; width: 18px; height: 18px; margin: 0; }
+        .review-public-checkbox + .badge { pointer-events: auto; cursor: pointer; }
+        /* Improve focus visibility */
+        .review-public-checkbox:focus + .badge { box-shadow: 0 0 0 3px rgba(212,175,55,0.12); }
+
+        .books-table {
+width: 100%;
+table-layout: fixed;
+border-collapse: collapse;
+overflow-wrap: anywhere;
+}
+.books-table th,
+.books-table td {
+white-space: normal;
+word-break: break-all;
+overflow-wrap: anywhere;
+box-sizing: border-box;
+}
+
+/* Strict percentage allocation (sums to 100%) to prevent any column-driven overflow */
+.books-table td:nth-child(1) { width: 3%; } /* ID */
+.books-table td:nth-child(2) { width: 7%; } /* Cover */
+.books-table td:nth-child(3) { width: 16%; } /* Title */
+.books-table td:nth-child(4) { width: 12%; } /* Author */
+.books-table td:nth-child(5) { width: 7%; } /* Category */
+.books-table td:nth-child(6) { width: 22%; } /* Synopsis */
+.books-table td:nth-child(7) { width: 6%; } /* Price */
+.books-table td:nth-child(8) { width: 5%; } /* Stock */
+.books-table td:nth-child(9) { width: 8%; } /* Title kana */
+.books-table td:nth-child(10) { width: 8%; } /* Author kana */
+.books-table td:nth-child(11) { width: 6%; } /* Actions */
+
+/* Inputs, selects, textareas: never impose destructive min-width */
+.books-table input[type="text"],
+.books-table input[type="number"],
+.books-table select,
+.books-table textarea {
+width: 100%;
+max-width: 100%;
+min-width: 0;
+box-sizing: border-box;
+}
+
+/* Ensure title/author inputs remain flexible */
+.books-table td:nth-child(3) input[type="text"],
+.books-table td:nth-child(4) input[type="text"],
+.books-table td:nth-child(5) input[type="text"] {
+min-width: 0;
+width: 100%;
+box-sizing: border-box;
+}
+
+/* Synopsis: full width inside its column and ensure a safe min-height so it won't be vertically squashed */
+.books-table textarea[name="synopsis"] {
+    width: 100% !important;
+    min-height: 80px !important;
+    height: 80px !important;
+    padding: 10px 12px;
+    line-height: 1.5;
+    resize: vertical;
+    box-sizing: border-box;
+    overflow-y: auto;
+    font-size: 0.88rem;
+}
+
+/* Readonly cells (addresses, long summaries): force wrapping so they won't expand the table */
+.books-table .readonly-cell {
+overflow-wrap: anywhere;
+word-break: break-all;
+white-space: normal;
+max-width: 100%;
+box-sizing: border-box;
+}
+
+/* Price/stock cells: allow wrapping instead of forcing width growth */
+.books-table .price-cell,
+.books-table .stock-cell {
+white-space: normal;
+text-align: center;
+}
+
+/* Strong overrides to ensure no external stylesheet forces fixed px widths (high specificity + !important) */
+.admin-section .books-table td:nth-child(1)  { width:  3% !important; }
+.admin-section .books-table td:nth-child(2)  { width:  7% !important; }
+.admin-section .books-table td:nth-child(3)  { width: 16% !important; }
+.admin-section .books-table td:nth-child(4)  { width: 12% !important; }
+.admin-section .books-table td:nth-child(5)  { width:  7% !important; }
+.admin-section .books-table td:nth-child(6)  { width: 22% !important; }
+.admin-section .books-table td:nth-child(7)  { width:  6% !important; }
+.admin-section .books-table td:nth-child(8)  { width:  5% !important; }
+.admin-section .books-table td:nth-child(9)  { width:  8% !important; }
+.admin-section .books-table td:nth-child(10) { width:  8% !important; }
+.admin-section .books-table td:nth-child(11) { width:  6% !important; }
+
+.admin-section .books-table th:nth-child(1)  { width:  3% !important; }
+.admin-section .books-table th:nth-child(2)  { width:  7% !important; }
+.admin-section .books-table th:nth-child(3)  { width: 16% !important; }
+.admin-section .books-table th:nth-child(4)  { width: 12% !important; }
+.admin-section .books-table th:nth-child(5)  { width:  7% !important; }
+.admin-section .books-table th:nth-child(6)  { width: 22% !important; }
+.admin-section .books-table th:nth-child(7)  { width:  6% !important; }
+.admin-section .books-table th:nth-child(8)  { width:  5% !important; }
+.admin-section .books-table th:nth-child(9)  { width:  8% !important; }
+.admin-section .books-table th:nth-child(10) { width:  8% !important; }
+.admin-section .books-table th:nth-child(11) { width:  6% !important; }
+
+/* Force inputs in add-row and rows to not have px min-widths from other files */
+.admin-section .books-table tr.add-row td:nth-child(3) input[type="text"],
+.admin-section .books-table tr.add-row td:nth-child(4) input[type="text"],
+.admin-section .books-table tr.add-row td:nth-child(5) select,
+.admin-section .books-table tr.add-row td:nth-child(6) textarea {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Ensure all controls within books-table respect column sizing */
+.admin-section .books-table input[type="text"],
+.admin-section .books-table input[type="number"],
+.admin-section .books-table select,
+.admin-section .books-table textarea {
+    min-width: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Small-screen behavior: allow parent section to scroll if layout is too narrow */
+@media (max-width: 1200px) {
+    .books-table { display: block; overflow-x: auto; }
+    .admin-section { overflow-x: auto; }
+}
+
+.reviews-table td.column-rating {
+    width: 150px !important;
+    min-width: 150px !important;
+    padding: 0 15px !important;
+    text-align: center;
+    vertical-align: middle;
+    white-space: nowrap !important;
+}
+.rating-stars {
+    display: flex !important;
+    justify-content: center;
+    width: 100%;
+    gap: 4px;
+}
+
+/* ========================================
+   新規追加カード（書籍追加フォーム）
+   ======================================== */
+#add-book-card {
+    background: linear-gradient(135deg, #fdfbfe 0%, #f8f4fa 100%);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(91, 50, 86, 0.15);
+    margin-bottom: 30px;
+    padding: 35px 40px;
+    border: 1px solid #e8e0ed;
+}
+
+#add-book-card h2 {
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    margin: 0 0 30px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e8e0ed;
+}
+
+#add-book-card h2 i {
+    font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* フィールドラベル */
+#add-book-card .field-label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent-color);
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+}
+
+/* 入力フィールド共通 */
+#add-book-card .editable-input,
+#add-book-card .editable-textarea,
+#add-book-card input[type="text"],
+#add-book-card input[type="number"],
+#add-book-card select,
+#add-book-card textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid #d8d0dd;
+    border-radius: 10px;
+    font-size: 1rem;
+    background: #fff;
+    box-sizing: border-box;
+    transition: all 0.25s ease;
+    color: #333;
+}
+
+#add-book-card .editable-input:focus,
+#add-book-card .editable-textarea:focus,
+#add-book-card input:focus,
+#add-book-card select:focus,
+#add-book-card textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px rgba(91, 50, 86, 0.12), 0 4px 12px rgba(91, 50, 86, 0.1);
+    background: #fff;
+}
+
+#add-book-card .editable-input::placeholder,
+#add-book-card .editable-textarea::placeholder,
+#add-book-card input::placeholder,
+#add-book-card textarea::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* テキストエリア */
+#add-book-card .editable-textarea,
+#add-book-card textarea {
+    min-height: 140px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+/* 価格・在庫入力 */
+#add-book-card .price-input,
+#add-book-card .stock-input {
+    text-align: right;
+    padding-right: 16px;
+    font-weight: 600;
+}
+
+/* 在庫数の色を修正 */
+#add-book-card .stock-input {
+    color: #4CAF50;
+}
+
+/* セレクトボックス */
+#add-book-card select,
+#add-book-card select.editable-input {
+    cursor: pointer;
+    appearance: none;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath fill='%235B3256' d='M7 10L2 5h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 42px;
+}
+
+/* 表紙プレビューエリア - 画像が読み込めない時のスタイル */
+#add-book-card .cover-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    border: none;
+    background: linear-gradient(145deg, #f0e8f4 0%, #e8dced 100%);
+    transition: all 0.3s ease;
+}
+
+#add-book-card .cover-preview[src="images/no-image.png"],
+#add-book-card .cover-preview:not([src]),
+#add-book-card .cover-preview[src=""] {
+    opacity: 0;
+}
+
+/* 表紙アップロードエリアのコンテナ */
+#add-book-card div[style*="position:relative"][style*="cursor:pointer"] {
+    background: linear-gradient(145deg, #f5f0f8 0%, #ebe3ef 100%);
+    border: 3px dashed #c9b8d0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#add-book-card div[style*="position:relative"][style*="cursor:pointer"]:hover {
+    border-color: var(--accent-color);
+    background: linear-gradient(145deg, #f8f4fa 0%, #f0e8f4 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(91, 50, 86, 0.15);
+}
+
+/* 変更ボタンのスタイル改善 */
+#add-book-card div[style*="position:absolute"][style*="bottom:8px"] {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    padding: 8px 14px !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 2px 8px rgba(91, 50, 86, 0.3) !important;
+}
+
+/* ボタン */
+#add-book-card .btn-cancel {
+    background: #fff;
+    color: #666;
+    border: 2px solid #ddd;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#add-book-card .btn-cancel:hover {
+    background: #f8f8f8;
+    border-color: #bbb;
+    transform: translateY(-1px);
+}
+
+#add-book-card .btn-add {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light));
+    color: #fff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 15px rgba(91, 50, 86, 0.25);
+}
+
+#add-book-card .btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(91, 50, 86, 0.35);
+}
+
+#add-book-card .btn-add:active {
+    transform: translateY(-1px);
+}
+
+/* フッターエリア */
+#add-book-card div[style*="border-top:1px solid #eee"] {
+    border-top: 2px solid #e8e0ed !important;
+    margin-top: 10px;
+    padding-top: 25px !important;
+}
+
+/* 必須マーク */
+#add-book-card .field-label span[style*="color:#e91e63"] {
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+/* グリッド内のdivにスペーシング */
+#add-book-card div[style*="margin-bottom:20px"] {
+    margin-bottom: 25px !important;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    #add-book-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+    
+    #add-book-card h2 {
+        font-size: 1.25rem;
+    }
+    
+    /* グリッドを縦並びに */
+    #add-book-card div[style*="grid-template-columns: 200px 1fr"] {
+        display: block !important;
+    }
+    
+    #add-book-card div[style*="grid-template-columns:1fr 1fr"] {
+        display: block !important;
+    }
+    
+    #add-book-card div[style*="grid-template-columns:1fr 1fr"] > div {
+        margin-bottom: 20px;
+    }
+    
+    #add-book-card .editable-input,
+    #add-book-card .editable-textarea,
+    #add-book-card input[type="text"],
+    #add-book-card input[type="number"],
+    #add-book-card select,
+    #add-book-card textarea {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   新規ユーザー追加カード
+   ======================================== */
+.user-add-card {
+    background: linear-gradient(145deg, #fdfbfe 0%, #f8f4fa 100%) !important;
+    border: 2px dashed var(--accent-color) !important;
+    border-radius: 16px !important;
+    padding: 25px !important;
+    box-shadow: 0 4px 20px rgba(91, 50, 86, 0.1) !important;
+    transition: all 0.3s ease;
+}
+
+.user-add-card:hover {
+    border-style: solid !important;
+    box-shadow: 0 8px 30px rgba(91, 50, 86, 0.15) !important;
+    transform: translateY(-2px);
+}
+
+/* ユーザーアバター */
+.user-add-card .user-avatar {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    color: #fff !important;
+    width: 55px !important;
+    height: 55px !important;
+    font-size: 22px !important;
+    box-shadow: 0 4px 12px rgba(91, 50, 86, 0.25);
+}
+
+/* ヘッダー */
+.user-add-card .user-card-header {
+    border-bottom: 2px solid #e8e0ed !important;
+    padding-bottom: 18px !important;
+    margin-bottom: 18px !important;
+}
+
+/* 入力フィールド */
+.user-add-card input[type="text"],
+.user-add-card input[type="email"],
+.user-add-card input[type="number"],
+.user-add-card select {
+    border: 2px solid #d8d0dd !important;
+    border-radius: 10px !important;
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+    background: #fff !important;
+    transition: all 0.25s ease !important;
+}
+
+.user-add-card input[type="text"]:focus,
+.user-add-card input[type="email"]:focus,
+.user-add-card input[type="number"]:focus,
+.user-add-card select:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 4px rgba(91, 50, 86, 0.1) !important;
+    outline: none !important;
+}
+
+.user-add-card input::placeholder {
+    color: #999 !important;
+    font-style: italic;
+}
+
+/* ラベル */
+.user-add-card label {
+    color: var(--accent-color) !important;
+    font-weight: 600 !important;
+}
+
+/* 送信ボタン */
+.user-add-card .user-card-actions {
+    border-top: 2px solid #e8e0ed !important;
+    padding-top: 18px !important;
+    margin-top: 18px !important;
+}
+
+.user-add-card .user-card-actions button,
+.user-add-card button[type="submit"] {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 14px 20px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 15px rgba(91, 50, 86, 0.25) !important;
+    transition: all 0.25s ease !important;
+    cursor: pointer;
+}
+
+.user-add-card .user-card-actions button:hover,
+.user-add-card button[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(91, 50, 86, 0.35) !important;
+}
+
+/* ========================================
+   ジャンル追加行
+   ======================================== */
+#genres-add-row {
+    background: linear-gradient(145deg, #fdfbfe 0%, #f8f4fa 100%) !important;
+}
+
+#genres-add-row td {
+    padding: 16px 12px !important;
+}
+
+#genres-add-row .id-cell {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    color: #fff !important;
+    border-radius: 50%;
+    width: 36px !important;
+    height: 36px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 14px !important;
+}
+
+#genres-add-row input[type="text"] {
+    border: 2px solid #d8d0dd !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    background: #fff !important;
+    transition: all 0.25s ease !important;
+}
+
+#genres-add-row input[type="text"]:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 4px rgba(91, 50, 86, 0.1) !important;
+    outline: none !important;
+}
+
+#genres-add-row input[type="text"]::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+#genres-add-row .btn-add {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(91, 50, 86, 0.2) !important;
+    transition: all 0.25s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+#genres-add-row .btn-add:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 18px rgba(91, 50, 86, 0.3) !important;
+}
+
+/* 全ての新規追加ボタンを統一（緑→紫） */
+.add-row .btn-add,
+tr.add-row .btn-add {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+}
+
+/* ========================================
+   ジャンル追加カード（一番上）
+   ======================================== */
+.genre-add-card {
+    background: linear-gradient(145deg, #fdfbfe 0%, #f8f4fa 100%) !important;
+    border: 2px dashed var(--accent-color) !important;
+    flex-basis: 100% !important;
+    max-width: 100% !important;
+    order: -1;
+}
+
+.genre-add-card:hover {
+    border-style: solid !important;
+    box-shadow: 0 4px 16px rgba(91, 50, 86, 0.15) !important;
+}
+
+.genre-add-card input[type="text"] {
+    border: 2px solid #d8d0dd !important;
+    border-radius: 10px !important;
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    background: #fff !important;
+    transition: all 0.25s ease !important;
+}
+
+.genre-add-card input[type="text"]:focus {
+    border-color: var(--accent-color) !important;
+    box-shadow: 0 0 0 4px rgba(91, 50, 86, 0.1) !important;
+    outline: none !important;
+}
+
+.genre-add-card input[type="text"]::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.genre-add-card .btn-icon {
+    background: linear-gradient(135deg, var(--accent-color), var(--accent-light)) !important;
+    color: #fff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 10px 18px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(91, 50, 86, 0.2) !important;
+    transition: all 0.25s ease !important;
+}
+
+.genre-add-card .btn-icon:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 18px rgba(91, 50, 86, 0.3) !important;
+}
