@@ -1,4 +1,4 @@
-# Kotodama (言霊) — Online Bookstore
+# Kotodama (コトダマ) — Online Bookstore
 
 A full-featured online bookstore web application built with **PHP** and **MySQL**, developed as a student project. The site is in Japanese and models a real e-commerce flow end to end.
 
