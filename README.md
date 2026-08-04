@@ -2,6 +2,8 @@
 
 A full-featured online bookstore web application built with **PHP** and **MySQL**, developed as a student project. The site is in Japanese and models a real e-commerce flow end to end.
 
+Built **from scratch without a framework**, so every layer — database access, authentication and security — was written and reasoned about by hand.
+
 ## Features
 
 - **User accounts** — signup/login with bcrypt password hashing (legacy passwords auto-upgraded on login)
@@ -14,12 +16,22 @@ A full-featured online bookstore web application built with **PHP** and **MySQL*
 - **Admin panel** — manage books, users, orders, campaigns, and contacts
 - **FAQ & contact form**
 
+## Security
+
+- **SQL injection** — database access goes through PDO prepared statements
+- **XSS** — user-generated content is escaped before being rendered
+- **Password storage** — bcrypt hashing; legacy hashes are upgraded transparently on next login
+
 ## Tech stack
 
 - PHP (PDO + MySQL)
 - MySQL
 - JavaScript (vanilla)
 - HTML / CSS
+
+## My role
+
+A team of four — two Japanese students and two international students. I worked as the team leader and was responsible for the database design, the login/authentication flow and the security measures listed above, writing roughly 45% of the codebase.
 
 ## Getting started (XAMPP)
 
